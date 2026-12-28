@@ -1,9 +1,8 @@
 name: house
 
-# Runs on Luke's PC by default (the org's self-hosted runners), because GitHub-hosted minutes
-# cost money for private repos. Public repos (this one, ruby) pass `runner: '"ubuntu-latest"'`:
-# hosted minutes are free for them, and the org's runners refuse public repos. Every step works
-# on Windows (Git Bash) and Linux, so no step needs Docker.
+# Runs on Blacksmith's hosted Linux runners by default.
+# Public repos (this one, ruby) pass `runner: '"ubuntu-latest"'`: GitHub's own minutes are free
+# for them. Every step works on Windows (Git Bash) and Linux, so no step needs Docker.
 
 on:
   workflow_call:
@@ -21,9 +20,9 @@ on:
         type: boolean
         default: false
       runner:
-        description: The runs-on value as JSON. Default is the PC's runners; public repos pass '"ubuntu-latest"'.
+        description: The runs-on value as JSON. Default is Blacksmith Linux; public repos pass '"ubuntu-latest"'.
         type: string
-        default: '["self-hosted", "windows", "neoluna-local"]'
+        default: '"blacksmith-2vcpu-ubuntu-2404"'
 
 permissions:
   contents: read
